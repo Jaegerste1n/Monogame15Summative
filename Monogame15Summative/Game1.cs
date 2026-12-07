@@ -20,6 +20,7 @@ namespace Monogame15Summative
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            //ae
 
             base.Initialize();
         }
