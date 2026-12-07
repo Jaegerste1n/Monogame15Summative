@@ -37,7 +37,7 @@ namespace Monogame15Summative
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             houseTexture = Content.Load<Texture2D>("house");
-            text = Content.Load<SpriteFont>("text");
+            text = Content.Load<SpriteFont>("File");
 
 
             // TODO: use this.Content to load your game content here
@@ -48,6 +48,7 @@ namespace Monogame15Summative
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            _spriteBatch.Begin();
             mouseState = Mouse.GetState();
             if (mouseState.LeftButton == ButtonState.Pressed)
             {
@@ -55,14 +56,17 @@ namespace Monogame15Summative
                 {
                     screen = Screen.Anim;
                 }
+                
+            }
             if (mouseState.RightButton == ButtonState.Pressed)
+            {
+                if (screen == Screen.Anim)
                 {
-                    if (screen == Screen.Anim)
-                    {
-                        screen = Screen.End;
-                    }
+                    screen = Screen.End;
                 }
             }
+            
+            _spriteBatch.End();
 
             // TODO: Add your update logic here
 
@@ -76,7 +80,17 @@ namespace Monogame15Summative
             if (screen == Screen.Intro)
             {
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
-                _spriteBatch.DrawString(Content.Load<SpriteFont>("text"), "Placeholder Horse Something Something LMB", new Vector2(100, 50), Color.White);
+                _spriteBatch.DrawString(text, "Placeholder Horse Something Something LMB", new Vector2(100, 50), Color.White);
+            }
+            if (screen == Screen.Anim)
+            {
+                _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
+                _spriteBatch.DrawString(text, "Placeholder Horse Something Something RMB", new Vector2(100, 50), Color.White);
+            }
+            if (screen == Screen.End)
+            {
+                _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
+                _spriteBatch.DrawString(text, "Placeholder Horse Something Something The End", new Vector2(100, 50), Color.White);
             }
             _spriteBatch.End();
 
