@@ -10,6 +10,13 @@ namespace Monogame15Summative
         private SpriteBatch _spriteBatch;
         Texture2D houseTexture;
         MouseState mouseState;
+        SpriteFont text;
+
+        enum Screen
+        {
+            Intro, Anim, End
+        }
+        Screen screen;
 
         public Game1()
         {
@@ -21,7 +28,7 @@ namespace Monogame15Summative
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-            //ae
+            screen = Screen.Intro;
 
             base.Initialize();
         }
@@ -30,6 +37,7 @@ namespace Monogame15Summative
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             houseTexture = Content.Load<Texture2D>("house");
+            text = Content.Load<SpriteFont>("text");
 
 
             // TODO: use this.Content to load your game content here
@@ -40,6 +48,22 @@ namespace Monogame15Summative
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            mouseState = Mouse.GetState();
+            if (mouseState.LeftButton == ButtonState.Pressed)
+            {
+                if (screen == Screen.Intro)
+                {
+                    screen = Screen.Anim;
+                }
+            if (mouseState.RightButton == ButtonState.Pressed)
+                {
+                    if (screen == Screen.Anim)
+                    {
+                        screen = Screen.End;
+                    }
+                }
+            }
+
             // TODO: Add your update logic here
 
             base.Update(gameTime);
@@ -47,7 +71,14 @@ namespace Monogame15Summative
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(Color.Black);
+            _spriteBatch.Begin();
+            if (screen == Screen.Intro)
+            {
+                _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
+                _spriteBatch.DrawString(Content.Load<SpriteFont>("text"), "Placeholder Horse Something Something LMB", new Vector2(100, 50), Color.White);
+            }
+            _spriteBatch.End();
 
             // TODO: Add your drawing code here
 
