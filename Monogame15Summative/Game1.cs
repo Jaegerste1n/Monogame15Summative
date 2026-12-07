@@ -9,6 +9,7 @@ namespace Monogame15Summative
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         Texture2D houseTexture;
+        MouseState mouseState;
 
         public Game1()
         {
@@ -28,7 +29,8 @@ namespace Monogame15Summative
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            
+            houseTexture = Content.Load<Texture2D>("house");
+
 
             // TODO: use this.Content to load your game content here
         }
