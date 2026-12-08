@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -8,9 +9,10 @@ namespace Monogame15Summative
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        Texture2D houseTexture;
+        Texture2D houseTexture, boomTexture, dinoTexture;
         MouseState mouseState;
         SpriteFont text;
+        SoundState explosion;
 
         enum Screen
         {
@@ -37,7 +39,10 @@ namespace Monogame15Summative
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             houseTexture = Content.Load<Texture2D>("house");
+            boomTexture = Content.Load<Texture2D>("boom");
+            dinoTexture = Content.Load<Texture2D>("dino");
             text = Content.Load<SpriteFont>("File");
+            explosion = Content.Load<SoundState>("explosion");
 
 
             // TODO: use this.Content to load your game content here
@@ -82,15 +87,15 @@ namespace Monogame15Summative
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
                 _spriteBatch.DrawString(text, "Placeholder Horse Something Something LMB", new Vector2(100, 50), Color.White);
             }
-            if (screen == Screen.Anim)
+            else if (screen == Screen.Anim)
             {
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
                 _spriteBatch.DrawString(text, "Placeholder Horse Something Something RMB", new Vector2(100, 50), Color.White);
             }
-            if (screen == Screen.End)
+            else if (screen == Screen.End)
             {
-                _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
-                _spriteBatch.DrawString(text, "Placeholder Horse Something Something The End", new Vector2(100, 50), Color.White);
+                _spriteBatch.Draw(boomTexture, new Vector2(100, 100), Color.White);
+                _spriteBatch.DrawString(text, "Placeholder Horse Exploded Something Something The End", new Vector2(100, 50), Color.White);
             }
             _spriteBatch.End();
 
