@@ -9,7 +9,7 @@ namespace Monogame15Summative
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        Texture2D houseTexture, boomTexture, dinoTexture;
+        Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture;
         MouseState mouseState;
         SpriteFont text;
         SoundState explosion;
@@ -41,6 +41,9 @@ namespace Monogame15Summative
             houseTexture = Content.Load<Texture2D>("house");
             boomTexture = Content.Load<Texture2D>("boom");
             dinoTexture = Content.Load<Texture2D>("dino");
+            rectangleTexture = Content.Load<Texture2D>("rectangle");
+            circleTexture = Content.Load<Texture2D>("circle");
+
             text = Content.Load<SpriteFont>("File");
             explosion = Content.Load<SoundState>("explosion");
 
