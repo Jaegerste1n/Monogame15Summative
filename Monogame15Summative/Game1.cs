@@ -9,10 +9,10 @@ namespace Monogame15Summative
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture;
+        Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture, marioSleepTexture, marioAngryTexture, quitTexture;
         MouseState mouseState;
         SpriteFont text;
-        SoundState explosion;
+        SoundEffect explosion;
 
         enum Screen
         {
@@ -43,9 +43,12 @@ namespace Monogame15Summative
             dinoTexture = Content.Load<Texture2D>("dino");
             rectangleTexture = Content.Load<Texture2D>("rectangle");
             circleTexture = Content.Load<Texture2D>("circle");
+            marioSleepTexture = Content.Load<Texture2D>("marioSleep");
+            marioAngryTexture = Content.Load<Texture2D>("marioAngry");
+            quitTexture = Content.Load<Texture2D>("quit");
 
             text = Content.Load<SpriteFont>("File");
-            explosion = Content.Load<SoundState>("explosion");
+            explosion = Content.Load<SoundEffect>("explosion");
 
 
             // TODO: use this.Content to load your game content here
@@ -97,8 +100,8 @@ namespace Monogame15Summative
             }
             else if (screen == Screen.End)
             {
-                _spriteBatch.Draw(boomTexture, new Vector2(100, 100), Color.White);
-                _spriteBatch.DrawString(text, "Placeholder Horse Exploded Something Something The End", new Vector2(100, 50), Color.White);
+                _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.Red);
+                _spriteBatch.DrawString(text, "The End", new Vector2(100, 50), Color.White);
             }
             _spriteBatch.End();
 
