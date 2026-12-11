@@ -38,6 +38,9 @@ namespace Monogame15Summative
             // TODO: Add your initialization logic here
             Window.Title = "Horse";
             window = new Rectangle(0, 0, 800, 600);
+            _graphics.PreferredBackBufferWidth = window.Width;
+            _graphics.PreferredBackBufferHeight = window.Height;
+            _graphics.ApplyChanges();
             screen = Screen.Intro;
             quitRect = new Rectangle(700, 420, 100, 50);
             houseRect = new Rectangle(25, 25, 100, 100);
@@ -102,8 +105,11 @@ namespace Monogame15Summative
             if (houseRect.Right > window.Width || houseRect.Left < 0)
             {
                 houseRect.X = -1;
-                houseRect.Y = -1;
 
+            }
+            if (houseRect.Bottom > window.Height || houseRect.Top < 0)
+            {
+                houseRect.Y = -1;
 
             }
 
