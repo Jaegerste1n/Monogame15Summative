@@ -10,6 +10,7 @@ namespace Monogame15Summative
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture, marioSleepTexture, marioAngryTexture, quitTexture;
+        Rectangle quitRect;
         MouseState mouseState;
         SpriteFont text;
         SoundEffect explosion;
@@ -31,6 +32,7 @@ namespace Monogame15Summative
         {
             // TODO: Add your initialization logic here
             screen = Screen.Intro;
+            quitRect = new Rectangle(700, 420, 100, 50);
 
             base.Initialize();
         }
@@ -67,7 +69,7 @@ namespace Monogame15Summative
                 {
                     screen = Screen.Anim;
                 }
-                
+
             }
             if (mouseState.RightButton == ButtonState.Pressed)
             {
@@ -76,7 +78,19 @@ namespace Monogame15Summative
                     screen = Screen.End;
                 }
             }
-            
+            if (mouseState.Position
+            {
+                if (screen == Screen.Anim)
+                {
+                    if (mouseState.LeftButton == ButtonState.Pressed)
+                    {
+                        Exit();
+                    }
+                }
+                
+            }
+
+
             _spriteBatch.End();
 
             // TODO: Add your update logic here
@@ -97,6 +111,7 @@ namespace Monogame15Summative
             {
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
                 _spriteBatch.DrawString(text, "Placeholder Horse Something Something RMB", new Vector2(100, 50), Color.White);
+                _spriteBatch.Draw(quitTexture, quitRect, Color.White);
             }
             else if (screen == Screen.End)
             {
