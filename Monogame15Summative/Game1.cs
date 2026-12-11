@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -12,8 +13,10 @@ namespace Monogame15Summative
         Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture, marioSleepTexture, marioAngryTexture, quitTexture;
         Rectangle quitRect;
         MouseState mouseState;
+        MouseState prevMouseState;
         SpriteFont text;
         SoundEffect explosion;
+        
 
         enum Screen
         {
@@ -33,7 +36,7 @@ namespace Monogame15Summative
             // TODO: Add your initialization logic here
             screen = Screen.Intro;
             quitRect = new Rectangle(700, 420, 100, 50);
-
+            
             base.Initialize();
         }
 
@@ -61,6 +64,7 @@ namespace Monogame15Summative
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            prevMouseState = mouseState;
             _spriteBatch.Begin();
             mouseState = Mouse.GetState();
             if (mouseState.LeftButton == ButtonState.Pressed)
@@ -71,27 +75,21 @@ namespace Monogame15Summative
                 }
 
             }
-            if (mouseState.RightButton == ButtonState.Pressed)
+            
+            if (mouseState.LeftButton == ButtonState.Pressed && prevMouseState.LeftButton == ButtonState.Released)
             {
-                if (screen == Screen.Anim)
+                if (quitRect.Contains(mouseState.Position))
                 {
                     screen = Screen.End;
                 }
             }
-            if (mouseState.Position
+        if (quitRect.Contains(mouseState.Position))
             {
-                if (screen == Screen.Anim)
-                {
-                    if (mouseState.LeftButton == ButtonState.Pressed)
-                    {
-                        Exit();
-                    }
-                }
-                
+                quitRect.X = ;
             }
 
 
-            _spriteBatch.End();
+                _spriteBatch.End();
 
             // TODO: Add your update logic here
 
