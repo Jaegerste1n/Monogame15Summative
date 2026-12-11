@@ -38,8 +38,8 @@ namespace Monogame15Summative
             // TODO: Add your initialization logic here
             screen = Screen.Intro;
             quitRect = new Rectangle(700, 420, 100, 50);
-            houseRect = new Rectangle(100, 100, 100, 100);
-            houseSpeed = new Vector2(40, 20);
+            houseRect = new Rectangle(25, 25, 100, 100);
+            houseSpeed = new Vector2(1, 1);
 
             base.Initialize();
         }
@@ -71,6 +71,8 @@ namespace Monogame15Summative
             prevMouseState = mouseState;
             _spriteBatch.Begin();
             mouseState = Mouse.GetState();
+            houseRect.X += (int)houseSpeed.X;
+            houseRect.Y += (int)houseSpeed.Y;
             if (mouseState.LeftButton == ButtonState.Pressed)
             {
                 if (screen == Screen.Intro)
@@ -116,7 +118,7 @@ namespace Monogame15Summative
             }
             else if (screen == Screen.Anim)
             {
-                _spriteBatch.Draw(houseTexture, houseSpeed, Color.White);
+                _spriteBatch.Draw(houseTexture, houseRect, Color.White);
                 _spriteBatch.DrawString(text, "Placeholder Horse Something Something RMB", new Vector2(100, 50), Color.White);
                 _spriteBatch.Draw(quitTexture, quitRect, Color.White);
             }
