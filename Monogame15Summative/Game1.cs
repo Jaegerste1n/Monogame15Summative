@@ -13,7 +13,7 @@ namespace Monogame15Summative
         private SpriteBatch _spriteBatch;
         Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture, marioSleepTexture, marioAngryTexture, quitTexture;
         Vector2 houseSpeed;
-        Rectangle quitRect, houseRect, window;
+        Rectangle quitRect, houseRect, window, plumberRect;
         MouseState mouseState;
         MouseState prevMouseState;
         SpriteFont text;
@@ -42,10 +42,11 @@ namespace Monogame15Summative
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
             screen = Screen.Intro;
-            quitRect = new Rectangle(700, 420, 100, 50);
+            quitRect = new Rectangle(700, 550, 100, 50);
             houseRect = new Rectangle(25, 25, 100, 100);
-            houseSpeed = new Vector2(1, 1);
-            
+            houseSpeed = new Vector2(10, 10);
+            plumberRect = new Rectangle(400, 300, 80, 80);
+
             base.Initialize();
         }
 
@@ -86,8 +87,8 @@ namespace Monogame15Summative
                 }
 
             }
-            int rng = generator.Next(0, 600);
-            int rng2 = generator.Next(0, 400);
+            int rng = generator.Next(0, 700);
+            int rng2 = generator.Next(0, 500);
             if (quitRect.Contains(mouseState.Position))
             {
                 quitRect.X = rng;
@@ -104,14 +105,22 @@ namespace Monogame15Summative
             }
             if (houseRect.Right > window.Width || houseRect.Left < 0)
             {
-                houseRect.X = -1;
+                houseSpeed.X *= -1;
 
             }
             if (houseRect.Bottom > window.Height || houseRect.Top < 0)
             {
-                houseRect.Y = -1;
+                houseSpeed.Y *= -1;
 
             }
+            if (houseRect.Contains (plumberRect))
+            {
+                houseSpeed.X *= -1;
+                houseSpeed.Y *= -1;
+                plumberRect.X = rng;
+                plumberRect.Y = rng2;
+            }
+
 
 
             _spriteBatch.End();
@@ -128,18 +137,19 @@ namespace Monogame15Summative
             if (screen == Screen.Intro)
             {
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.White);
-                _spriteBatch.DrawString(text, "Placeholder Horse Something Something LMB", new Vector2(100, 50), Color.White);
+                _spriteBatch.DrawString(text, "Left Click to release Horace", new Vector2(100, 50), Color.White);
             }
             else if (screen == Screen.Anim)
             {
                 _spriteBatch.Draw(houseTexture, houseRect, Color.White);
-                _spriteBatch.DrawString(text, "Placeholder Horse Something Something RMB", new Vector2(100, 50), Color.White);
+                _spriteBatch.DrawString(text, "The Quick Brown Fox Kickflips The Lazy Dog", new Vector2(100, 50), Color.White);
+                _spriteBatch.Draw(marioSleepTexture, plumberRect, Color.White);
                 _spriteBatch.Draw(quitTexture, quitRect, Color.White);
             }
             else if (screen == Screen.End)
             {
                 _spriteBatch.Draw(houseTexture, new Vector2(100, 100), Color.Red);
-                _spriteBatch.DrawString(text, "The End", new Vector2(100, 50), Color.White);
+                _spriteBatch.DrawString(text, "Horace is dead and it's all your fault.", new Vector2(100, 50), Color.White);
             }
             _spriteBatch.End();
 
