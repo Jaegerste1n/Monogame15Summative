@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection.Emit;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
@@ -16,7 +17,7 @@ namespace Monogame15Summative
         MouseState prevMouseState;
         SpriteFont text;
         SoundEffect explosion;
-        
+        Random generator = new Random();
 
         enum Screen
         {
@@ -75,7 +76,15 @@ namespace Monogame15Summative
                 }
 
             }
-            
+            int rng = generator.Next(0, 600);
+            int rng2 = generator.Next(0, 400);
+            if (quitRect.Contains(mouseState.Position))
+            {
+                quitRect.X = rng;
+                quitRect.Y = rng2;
+                
+            }
+
             if (mouseState.LeftButton == ButtonState.Pressed && prevMouseState.LeftButton == ButtonState.Released)
             {
                 if (quitRect.Contains(mouseState.Position))
@@ -83,10 +92,7 @@ namespace Monogame15Summative
                     screen = Screen.End;
                 }
             }
-        if (quitRect.Contains(mouseState.Position))
-            {
-                quitRect.X = ;
-            }
+        
 
 
                 _spriteBatch.End();
