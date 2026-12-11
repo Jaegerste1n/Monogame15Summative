@@ -13,7 +13,7 @@ namespace Monogame15Summative
         private SpriteBatch _spriteBatch;
         Texture2D houseTexture, boomTexture, dinoTexture, rectangleTexture, circleTexture, marioSleepTexture, marioAngryTexture, quitTexture;
         Vector2 houseSpeed;
-        Rectangle quitRect, houseRect;
+        Rectangle quitRect, houseRect, window;
         MouseState mouseState;
         MouseState prevMouseState;
         SpriteFont text;
@@ -36,11 +36,13 @@ namespace Monogame15Summative
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            Window.Title = "Horse";
+            window = new Rectangle(0, 0, 800, 600);
             screen = Screen.Intro;
             quitRect = new Rectangle(700, 420, 100, 50);
             houseRect = new Rectangle(25, 25, 100, 100);
             houseSpeed = new Vector2(1, 1);
-
+            
             base.Initialize();
         }
 
@@ -97,10 +99,16 @@ namespace Monogame15Summative
                     screen = Screen.End;
                 }
             }
-        
+            if (houseRect.Right > window.Width || houseRect.Left < 0)
+            {
+                houseRect.X = -1;
+                houseRect.Y = -1;
 
 
-                _spriteBatch.End();
+            }
+
+
+            _spriteBatch.End();
 
             // TODO: Add your update logic here
 
